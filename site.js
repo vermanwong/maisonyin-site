@@ -4,6 +4,25 @@ const KLAVIYO_PUBLIC_KEY = "U6gswE";   // e.g. "AbC123"
 const KLAVIYO_LIST_ID = "XSwunp";      // e.g. "XyZ789"
 const REVISION = "2024-10-15";
 
+// Anonymous visitor id: lets one-tap votes count without an email, and links them to the profile if she joins later.
+function anonId(){ try{ let a=localStorage.getItem("my_anon"); if(!a){ a="my-"+crypto.randomUUID(); localStorage.setItem("my_anon",a);} return a; }catch(e){ return "my-"+Math.random().toString(36).slice(2); } }
+function voted(sku,v){ try{ if(v) localStorage.setItem("my_vote_"+sku,v); return localStorage.getItem("my_vote_"+sku); }catch(e){ return null; } }
+
+document.querySelectorAll(".card").forEach(card => {
+  const sku = card.dataset.sku, btns = card.querySelectorAll(".vote-btn"), done = card.querySelector(".vote-done");
+  const mark = v => { btns.forEach(b => b.classList.toggle("on", b.dataset.vote === v)); done.hidden = false; };
+  const prev = voted(sku); if (prev) mark(prev);
+  btns.forEach(b => b.addEventListener("click", async () => {
+    const v = b.dataset.vote; if (voted(sku) === v) return;
+    mark(v); voted(sku, v);
+    if (!KLAVIYO_PUBLIC_KEY) return;
+    try { await kl("events", { data: { type: "event", attributes: {
+      metric: { data: { type: "metric", attributes: { name: "Product Vote" } } },
+      profile: { data: { type: "profile", attributes: { anonymous_id: anonId() } } },
+      properties: { sku, product: card.dataset.name, vote: v } } } }); } catch (e) {}
+  }));
+});
+
 const modal = document.getElementById("modal");
 const form = document.getElementById("wl");
 const thanks = document.getElementById("thanks");
@@ -51,7 +70,7 @@ form.addEventListener("submit", async e => {
   try {
     await kl("subscriptions", { data: { type: "subscription", attributes: {
       custom_source: `maisonyin.com · ${current.sku}`,
-      profile: { data: { type: "profile", attributes: { email: d.email, properties: props,
+      profile: { data: { type: "profile", attributes: { email: d.email, anonymous_id: anonId(), properties: props,
         subscriptions: { email: { marketing: { consent: "SUBSCRIBED" } } } } } } },
       relationships: { list: { data: { type: "list", id: KLAVIYO_LIST_ID } } } } });
     await kl("events", { data: { type: "event", attributes: {
