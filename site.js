@@ -71,7 +71,7 @@ form.addEventListener("submit", async e => {
     await kl("subscriptions", { data: { type: "subscription", attributes: {
       custom_source: `maisonyin.com · ${current.sku}`,
       profile: { data: { type: "profile", attributes: { email: d.email, anonymous_id: anonId(), properties: props,
-        subscriptions: { email: { marketing: { consent: "SUBSCRIBED" } } } } } } },
+         } } } },
       relationships: { list: { data: { type: "list", id: KLAVIYO_LIST_ID } } } } });
     await kl("events", { data: { type: "event", attributes: {
       metric: { data: { type: "metric", attributes: { name: "Waitlist Interest" } } },
