@@ -77,3 +77,5 @@ h3 em,.eyebrow{color:var(--celadon)}
 .sheet{background:#26221F}.field input{background:#1E1B18;color:#E9E4DB;border-color:#4a443e}
 .close{color:#E9E4DB}footer{background:#151311}
 }
+
+/* v2 readability + logo */ .brand img{height:58px} .nav{padding:12px 6vw} .nav-cta{font-size:14px} .eyebrow{font-size:13px} .lede.small{font-size:17px} .card p{font-size:16.5px} .kind{font-size:13.5px} .note{font-size:15px!important} .badge{font-size:11px} .card .vote{margin:22px 28px 0;padding:16px 0 0} .vote-q{font-size:19px} .vote-btn{font-size:13.5px;padding:9px 16px} .vote-done{font-size:14.5px} .vote-done[hidden]{display:none} .consent{font-size:14.5px} footer{font-size:14.5px} @media(max-width:900px){.brand img{height:46px}}
